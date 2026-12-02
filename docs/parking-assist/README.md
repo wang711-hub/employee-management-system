@@ -46,11 +46,20 @@ HC-SR04のTRIGとECHOをESP32のGPIO25とGPIO26に接続し、GPIO19でLED、GPI
 
 Wokwiの仮想Wi-Fi `Wokwi-GUEST` への接続は確認済みです。元のテスト記録には、ローカル環境で中継と画面表示のロジックを検証した結果があります。**ブラウザーでWokwiの計測値がリアルタイムに更新されることは未確認です。** Private IoT Gateway経由とQuick Tunnel経由の両方が今後の確認対象です。実機・実車での動作確認も未実施です。
 
+## ソースファイル
+
+| 内容 | ファイル |
+| --- | --- |
+| 超音波による測距、30 cmのしきい値判定、LEDとブザーの制御 | [`sketch.ino`](sketch.ino) |
+| Wokwiの部品と配線の定義 | [`diagram.json`](diagram.json) |
+| 日本語のWeb画面を定義する、ビルドに必要なヘッダー | [`monitor.h`](monitor.h) |
+
 ## Wokwiでの実行方法
 
-1. 元の配布ファイル `parking-assist.zip` を展開し、[WokwiのESP32テンプレート](https://wokwi.com/projects/new/esp32)を開きます。
-2. `sketch.ino` と `diagram.json` を配布ファイルの内容で置き換え、`monitor.h` をプロジェクトに追加します。測距と警報を試す際は、`RELAY_URL` と `RELAY_KEY` を空欄のまま起動します。
-3. HC-SR04をクリックして距離スライダーを動かし、177 cmと19 cmでLEDとブザーの変化を観察します。シリアルモニターには、測定距離と警報の状態がJSONで出力されます。[WokwiのHC-SR04操作ガイド](https://docs.wokwi.com/parts/wokwi-hc-sr04#setting-the-distance)
+1. WokwiでESP32の新規プロジェクトを開きます。[WokwiのESP32テンプレート](https://wokwi.com/projects/new/esp32)
+2. 上の表から `sketch.ino` と `diagram.json` の内容をコピーして、Wokwi内の同名ファイルに貼り付けます。同じプロジェクトに `monitor.h` を追加し、その内容もコピーします。
+3. `RELAY_URL` と `RELAY_KEY` を空欄にしたまま、シミュレーションを開始します。
+4. HC-SR04をクリックして距離スライダーを動かし、177 cmと19 cmでLEDとブザーの変化を観察します。シリアルモニターには、測定距離と警報の状態がJSONで出力されます。[WokwiのHC-SR04操作ガイド](https://docs.wokwi.com/parts/wokwi-hc-sr04#setting-the-distance)
 
 ## 今後の改善点
 

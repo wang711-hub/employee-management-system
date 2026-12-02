@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "author": "Parking Assist",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": -20, "left": 26, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "sonar", "top": -9, "left": -154, "attrs": { "distance": "100" } },
+    { "type": "wokwi-led", "id": "alarmLed", "top": -39, "left": 149, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 24, "left": 126, "attrs": { "value": "220" } },
+    { "type": "wokwi-buzzer", "id": "alarmBuzzer", "top": 86, "left": 143, "attrs": { "volume": "0.12" } }
+  ],
+  "connections": [
+    [ "esp:VIN", "sonar:VCC", "red", [] ],
+    [ "esp:D25", "sonar:TRIG", "blue", [] ],
+    [ "esp:D26", "sonar:ECHO", "purple", [] ],
+    [ "esp:GND.2", "sonar:GND", "black", [] ],
+    [ "esp:D19", "r1:1", "green", [] ],
+    [ "r1:2", "alarmLed:A", "green", [] ],
+    [ "alarmLed:C", "esp:GND.1", "black", [] ],
+    [ "esp:D18", "alarmBuzzer:2", "orange", [] ],
+    [ "alarmBuzzer:1", "esp:GND.1", "black", [] ],
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ]
+  ],
+  "serialMonitor": { "display": "always", "newline": "lf" },
+  "dependencies": {}
+}
