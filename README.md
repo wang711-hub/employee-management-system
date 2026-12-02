@@ -140,3 +140,7 @@ $env:RUN_MYSQL_INTEGRATION_TESTS = 'true'
 - [Spring AI 1.1.8 Tool Calling](https://docs.spring.io/spring-ai/reference/1.1/api/tools.html)
 - [Spring AI 1.1.8 Chat Client](https://docs.spring.io/spring-ai/reference/1.1/api/chatclient.html)
 - [Spring AI 1.1.x / Spring Boot 3.5 compatibility](https://github.com/spring-projects/spring-ai)
+
+## その他の制作物
+
+- [ESP32を用いた自動車のバック駐車支援システム](docs/parking-assist/README.md)
